@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ofdm-pilot-generalization"
+version = "0.1.0"
+description = "Pilot generalization experiments for learned MIMO-OFDM receivers"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+authors = [{name = "Mohammad Tasin"}, {name = "Al-Imran"}]
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["numpy>=1.26,<2.3", "matplotlib>=3.8,<4"]
+
+[project.optional-dependencies]
+simulation = [
+    "scipy>=1.13,<2",
+    "sionna-no-rt==1.2.2",
+    "tensorflow>=2.18,<2.22",
+    "torch>=2.7,<3",
+]
+
+[project.scripts]
+ofdm-study = "ofdm_study.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["ofdm_study*"]
+
+[tool.ruff]
+line-length = 100
